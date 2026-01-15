@@ -43,5 +43,5 @@ Follow these steps to run the project locally on your machine:
     * Open `index.html` in your browser.
     * (Or via terminal: `npm start`)
 
-Developer: **[Your Name]** LinkedIn: [Your Profile Link]  
-Email: [Your Email Address]
+Developer: **[Alperen ÇERÇİ]** LinkedIn: [(https://www.linkedin.com/in/alperen-%C3%A7er%C3%A7i-033157324/)]  
+Email: [alperencerci74@gmail.com]
