@@ -103,3 +103,4 @@ C:\Users\alper\source\repos\CSharpEgitimKampi301\CSharpEgitimKampi301.EFProject\
 C:\Users\alper\source\repos\CSharpEgitimKampi301\CSharpEgitimKampi301.EFProject\bin\Debug\tr\Microsoft.Data.SqlClient.resources.dll
 C:\Users\alper\source\repos\CSharpEgitimKampi301\CSharpEgitimKampi301.EFProject\bin\Debug\zh-Hans\Microsoft.Data.SqlClient.resources.dll
 C:\Users\alper\source\repos\CSharpEgitimKampi301\CSharpEgitimKampi301.EFProject\bin\Debug\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Users\alper\source\repos\CSharpEgitimKampi301\CSharpEgitimKampi301.EFProject\obj\Debug\CSharpEgitimKampi301.EFProject.LoginSuccess.resources

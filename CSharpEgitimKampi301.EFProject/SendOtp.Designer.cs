@@ -1,4 +1,9 @@
-﻿namespace CSharpEgitimKampi301.EFProject
+﻿using System;
+using System.Net;
+using System.Net.Mail;
+using System.Windows.Forms;
+
+namespace CSharpEgitimKampi301.EFProject
 {
     partial class SendOtp
     {
@@ -18,6 +23,42 @@
                 components.Dispose();
             }
             base.Dispose(disposing);
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // 1. Gönderen ve Alıcı Bilgileri (Buraları değiştir)
+            string gonderenEmail = "alperencerci74@gmail.com";
+            string gonderenSifre = "*************"; // Normal şifre değil!
+            string aliciEmail = txtEmail.Text.Trim(); // Kime gidecek? (TextBox'tan da alabilirsin: txtEmail.Text)
+
+            try
+            {
+                // 2. Postacı (SMTP) Ayarları (Gmail için)
+                SmtpClient client = new SmtpClient("smtp.gmail.com", 587);
+                client.EnableSsl = true; // Güvenli bağlantı
+                client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                client.UseDefaultCredentials = false;
+                client.Credentials = new NetworkCredential(gonderenEmail, gonderenSifre);
+
+                // 3. Mektup (Mesaj) Hazırlığı
+                MailMessage mesaj = new MailMessage();
+                mesaj.From = new MailAddress(gonderenEmail, "Destek Ekibi"); // Gönderen Adı
+                mesaj.To.Add(aliciEmail);
+                mesaj.Subject = "Test Maili"; // Konu
+                mesaj.IsBodyHtml = true; // HTML içerik olsun
+                mesaj.Body = "<h1>Merhaba</h1><p>Kemal Abi Mission Completed.</p>";
+
+                // 4. Gönder
+                client.Send(mesaj);
+
+                // Başarılı olursa ekrana mesaj ver
+                MessageBox.Show("Mail başarıyla gönderildi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                // Hata olursa mesaj ver
+                MessageBox.Show("Mail gönderilemedi. Hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         #region Windows Form Designer generated code
@@ -87,13 +128,14 @@
             this.btnHome.TabIndex = 4;
             this.btnHome.Text = "Home";
             this.btnHome.UseVisualStyleBackColor = false;
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
             // 
             // SendOtp
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(119)))), ((int)(((byte)(139)))), ((int)(((byte)(235)))));
-            this.ClientSize = new System.Drawing.Size(966, 482);
+            this.ClientSize = new System.Drawing.Size(978, 487);
             this.Controls.Add(this.btnHome);
             this.Controls.Add(this.btnSend);
             this.Controls.Add(this.txtEmail);

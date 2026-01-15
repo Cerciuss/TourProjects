@@ -105,6 +105,7 @@
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(231, 34);
             this.txtPassword.TabIndex = 7;
+            this.txtPassword.UseSystemPasswordChar = true;
             // 
             // checkBox1
             // 
@@ -132,7 +133,7 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.BackColor = System.Drawing.Color.PowderBlue;
+            this.btnLogin.BackColor = System.Drawing.Color.Chartreuse;
             this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btnLogin.Location = new System.Drawing.Point(522, 260);
             this.btnLogin.Name = "btnLogin";
@@ -140,6 +141,7 @@
             this.btnLogin.TabIndex = 10;
             this.btnLogin.Text = "Login";
             this.btnLogin.UseVisualStyleBackColor = false;
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // RegisterLogin
             // 
@@ -158,7 +160,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btnSignUp);
             this.Name = "RegisterLogin";
-            this.Text = "LOGIN SYSTEM ";
+            this.Text = " ";
             this.Load += new System.EventHandler(this.RegisterLogin_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
