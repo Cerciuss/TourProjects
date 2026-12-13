@@ -51,7 +51,7 @@ The solution also contains an **N-tier architecture** practice (Entity, DataAcce
 4. **Set up the database**
    - Create a SQL Server database named `EgitimKampiEfTravelDb` on `localhost` with the `Guide`, `Location` and `signuploginreset` tables.
    - If your server name differs, update the connection strings in `App.config` and `DatabaseConnection.cs`.
-5. **Configure SMTP:** copy `CSharpEgitimKampi301.EFProject/secrets.example.config` to `secrets.config` in the same folder and fill in your own mail credentials (this file is git-ignored).
+5. **Add your own mail credentials:** open `CSharpEgitimKampi301.EFProject/SendOtp.cs` and replace the `YOUR_...` placeholders (marked with comments) with your own Gmail App Password and SMTP (e.g. Mailtrap) credentials. The OTP / password reset feature will not work until you do this.
 6. Set `CSharpEgitimKampi301.EFProject` as the startup project and run (**F5**). The app opens on the Register / Login screen.
 
 ## 👤 Developer

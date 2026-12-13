@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Net.Mail;
 using System.Net;
-using System.Configuration;
 using CSharpEgitimKampi301.EFProject; // Eğer projenin ana namespace'i buysa
 
 
@@ -25,8 +24,12 @@ namespace CSharpEgitimKampi301.EFProject
 
         private void button1_Click(object sender, EventArgs e, string aliciEmail, string link)
         {
-            string gonderenEmail = ConfigurationManager.AppSettings["GmailSenderEmail"];
-            string gonderenSifre = ConfigurationManager.AppSettings["GmailAppPassword"];
+            // ===== GMAIL SMTP AYARLARI / GMAIL SMTP SETTINGS =====
+            // Kendi Gmail adresinizi buraya yazın. / Write your own Gmail address here.
+            string gonderenEmail = "YOUR_GMAIL_ADDRESS@gmail.com";
+            // Kendi Gmail uygulama şifrenizi buraya yazın (Google Hesabı > Güvenlik > Uygulama şifreleri).
+            // Write your own Gmail App Password here (Google Account > Security > App passwords).
+            string gonderenSifre = "YOUR_GMAIL_APP_PASSWORD";
             string smtpSunucusu = "smtp.gmail.com";
             int smtpPortu = 587;
 
@@ -108,13 +111,12 @@ namespace CSharpEgitimKampi301.EFProject
         {
             try
             {
-                var client = new SmtpClient(
-                    ConfigurationManager.AppSettings["SmtpHost"],
-                    int.Parse(ConfigurationManager.AppSettings["SmtpPort"]))
+                // ===== OTP MAIL SMTP AYARLARI / OTP MAIL SMTP SETTINGS =====
+                // Kendi SMTP bilgilerinizi buraya yazın (ör. Mailtrap > Sandbox > SMTP Settings).
+                // Write your own SMTP credentials here (e.g. Mailtrap > Sandbox > SMTP Settings).
+                var client = new SmtpClient("sandbox.smtp.mailtrap.io", 2525)
                 {
-                    Credentials = new NetworkCredential(
-                        ConfigurationManager.AppSettings["SmtpUsername"],
-                        ConfigurationManager.AppSettings["SmtpPassword"]),
+                    Credentials = new NetworkCredential("YOUR_SMTP_USERNAME", "YOUR_SMTP_PASSWORD"),
                     EnableSsl = true
                 };
                 /*
