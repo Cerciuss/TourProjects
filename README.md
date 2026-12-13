@@ -1,47 +1,61 @@
-# 🌍 [Project Name - e.g., Travel Guide]
+# 🌍 TourProjects — Travel & Tour Management (C# WinForms)
 
-This project is a web application that allows users to create tour plans, explore popular destinations, and [add other functionality here]. It aims to make travel planning easy and accessible with a user-friendly interface.
+A desktop tour management application built with **C# Windows Forms**, **Entity Framework 6** and **SQL Server**. It manages tour guides and tour locations, shows LINQ-based statistics, and includes a user registration / login flow with OTP-based password reset.
+
+The solution also contains an **N-tier architecture** practice (Entity, DataAccess, Business and Presentation layers) built with EF Code First.
 
 ## 🚀 Features
 
-* **Tour Listing:** View various tours across different categories.
-* **Detail Page:** Examine detailed information, pricing, and routes for each tour.
-* **Search & Filter:** Easily find tours by city, date, or price range.
-* **[Extra Feature]:** (e.g., Add to favorites or Booking system).
-* **Responsive Design:** Fully compatible with both mobile and desktop devices.
+**User Authentication**
+- Sign up and log in with username or e-mail
+- Passwords stored as **SHA-256 hashes**
+- Duplicate e-mail check on registration
+- "Forgot password" flow: 6-digit **OTP sent by e-mail** → verification → password reset
+
+**Tour Management (EF Database First)**
+- **Guides:** list, add, update, delete and search by ID
+- **Locations:** CRUD for city, country, capacity, price, duration (day/night) and assigned guide (guide picked from a ComboBox)
+
+**Statistics Dashboard (LINQ)**
+- Total locations, total and average capacity, number of guides
+- Average tour price, most expensive and highest-capacity location
+- Last added country, average capacity of locations in Türkiye
+- Guide-based and city-based queries (e.g. guide of the Rome tour)
+
+## 🏗️ Project Structure
+
+| Project | Description |
+|---|---|
+| `CSharpEgitimKampi301.EFProject` | Main WinForms app — auth, guide/location CRUD, statistics (EF Database First, `.edmx`) |
+| `CSharpEgitimKampi301.EntityLayer` | Entities: `Category`, `Product`, `Order`, `Customer`, `Admin` |
+| `CSharpEgitimKampi301.DataAccessLayer` | `KampContext` (DbContext), generic DAL interfaces, EF Code First migrations |
+| `CSharpEgitimKampi301.BusinessLayer` | Business logic layer |
+| `CSharpEgitimKampi301.PresentationLayer` | WinForms UI for the N-tier project |
 
 ## 🛠️ Built With
 
-This project was developed using the following technologies:
+- **Language:** C#
+- **Framework:** .NET Framework 4.7.2, Windows Forms
+- **ORM:** Entity Framework 6 (Database First + Code First)
+- **Database:** Microsoft SQL Server
+- **Other:** ADO.NET (`SqlClient`), `System.Net.Mail` (SMTP), SHA-256 hashing
 
-* **Frontend: (C#)
-* **Backend:** [If applicable: C#]
-* **Database:** [If applicable: SQL]
+## 💻 Getting Started
 
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Cerciuss/TourProjects.git
+   ```
+2. **Open the solution** `CSharpEgitimKampi301.slnx` in Visual Studio.
+3. **Restore NuGet packages** (Right-click the solution → *Restore NuGet Packages*).
+4. **Set up the database**
+   - Create a SQL Server database named `EgitimKampiEfTravelDb` on `localhost` with the `Guide`, `Location` and `signuploginreset` tables.
+   - If your server name differs, update the connection strings in `App.config` and `DatabaseConnection.cs`.
+5. **Configure SMTP** settings in `SendOtp.cs` with your own mail credentials for the OTP feature.
+6. Set `CSharpEgitimKampi301.EFProject` as the startup project and run (**F5**). The app opens on the Register / Login screen.
 
-## 💻 Installation and Usage
+## 👤 Developer
 
-Follow these steps to run the project locally on your machine:
-
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/your-username/project-name.git](https://github.com/your-username/project-name.git)
-    ```
-
-2.  **Navigate to the project directory:**
-    ```bash
-    cd project-name
-    ```
-
-3.  **Install dependencies (If applicable):**
-    ```bash
-    npm install
-    # Or for Python: pip install -r requirements.txt
-    ```
-
-4.  **Run the application:**
-    * Open `index.html` in your browser.
-    * (Or via terminal: `npm start`)
-
-Developer: **[Alperen ÇERÇİ]** LinkedIn: [(https://www.linkedin.com/in/alperen-%C3%A7er%C3%A7i-033157324/)]  
-Email: [alperencerci74@gmail.com]
+**Alperen Çerçi**
+- LinkedIn: [alperen-çerçi](https://www.linkedin.com/in/alperen-%C3%A7er%C3%A7i-033157324/)
+- E-mail: alperencerci74@gmail.com
