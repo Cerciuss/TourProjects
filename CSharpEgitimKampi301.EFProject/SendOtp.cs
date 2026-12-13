@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Net.Mail;
 using System.Net;
+using System.Configuration;
 using CSharpEgitimKampi301.EFProject; // Eğer projenin ana namespace'i buysa
 
 
@@ -24,8 +25,8 @@ namespace CSharpEgitimKampi301.EFProject
 
         private void button1_Click(object sender, EventArgs e, string aliciEmail, string link)
         {
-            string gonderenEmail = "alperencerci74@gmail.com";
-            string gonderenSifre = "REMOVED_SECRET";
+            string gonderenEmail = ConfigurationManager.AppSettings["GmailSenderEmail"];
+            string gonderenSifre = ConfigurationManager.AppSettings["GmailAppPassword"];
             string smtpSunucusu = "smtp.gmail.com";
             int smtpPortu = 587;
 
@@ -107,9 +108,13 @@ namespace CSharpEgitimKampi301.EFProject
         {
             try
             {
-                var client = new SmtpClient("sandbox.smtp.mailtrap.io", 2525)
+                var client = new SmtpClient(
+                    ConfigurationManager.AppSettings["SmtpHost"],
+                    int.Parse(ConfigurationManager.AppSettings["SmtpPort"]))
                 {
-                    Credentials = new NetworkCredential("REMOVED_SECRET", "REMOVED_SECRET"),
+                    Credentials = new NetworkCredential(
+                        ConfigurationManager.AppSettings["SmtpUsername"],
+                        ConfigurationManager.AppSettings["SmtpPassword"]),
                     EnableSsl = true
                 };
                 /*
