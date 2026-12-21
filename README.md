@@ -26,11 +26,11 @@ The solution also contains an **N-tier architecture** practice (Entity, DataAcce
 
 | Project | Description |
 |---|---|
-| `CSharpEgitimKampi301.EFProject` | Main WinForms app — auth, guide/location CRUD, statistics (EF Database First, `.edmx`) |
-| `CSharpEgitimKampi301.EntityLayer` | Entities: `Category`, `Product`, `Order`, `Customer`, `Admin` |
-| `CSharpEgitimKampi301.DataAccessLayer` | `KampContext` (DbContext), generic DAL interfaces, EF Code First migrations |
-| `CSharpEgitimKampi301.BusinessLayer` | Business logic layer |
-| `CSharpEgitimKampi301.PresentationLayer` | WinForms UI for the N-tier project |
+| `TourProjects.EFProject` | Main WinForms app — auth, guide/location CRUD, statistics (EF Database First, `.edmx`) |
+| `TourProjects.EntityLayer` | Entities: `Category`, `Product`, `Order`, `Customer`, `Admin` |
+| `TourProjects.DataAccessLayer` | `TourProjectsContext` (DbContext), generic DAL interfaces, EF Code First migrations |
+| `TourProjects.BusinessLayer` | Business logic layer |
+| `TourProjects.PresentationLayer` | WinForms UI for the N-tier project |
 
 ## 🛠️ Built With
 
@@ -46,13 +46,13 @@ The solution also contains an **N-tier architecture** practice (Entity, DataAcce
    ```bash
    git clone https://github.com/Cerciuss/TourProjects.git
    ```
-2. **Open the solution** `CSharpEgitimKampi301.slnx` in Visual Studio.
+2. **Open the solution** `TourProjects.slnx` in Visual Studio.
 3. **Restore NuGet packages** (Right-click the solution → *Restore NuGet Packages*).
 4. **Set up the database**
    - Create a SQL Server database named `EgitimKampiEfTravelDb` on `localhost` with the `Guide`, `Location` and `signuploginreset` tables.
    - If your server name differs, update the connection strings in `App.config` and `DatabaseConnection.cs`.
-5. **Add your own mail credentials:** open `CSharpEgitimKampi301.EFProject/SendOtp.cs` and replace the `YOUR_...` placeholders (marked with comments) with your own Gmail App Password and SMTP (e.g. Mailtrap) credentials. The OTP / password reset feature will not work until you do this.
-6. Set `CSharpEgitimKampi301.EFProject` as the startup project and run (**F5**). The app opens on the Register / Login screen.
+5. **Add your own mail credentials:** open `TourProjects.EFProject/SendOtp.cs` and replace the `YOUR_...` placeholders (marked with comments) with your own Gmail App Password and SMTP (e.g. Mailtrap) credentials. The OTP / password reset feature will not work until you do this.
+6. Set `TourProjects.EFProject` as the startup project and run (**F5**). The app opens on the Register / Login screen.
 
 ## 👤 Developer
 
